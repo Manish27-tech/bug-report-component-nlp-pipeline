@@ -1,0 +1,17 @@
+[
+  {
+    "group": "component_terms",
+    "importance": 0.4794,
+    "share": 0.9145
+  },
+  {
+    "group": "content",
+    "importance": 0.0448,
+    "share": 0.0855
+  },
+  {
+    "group": "length",
+    "importance": 0.0,
+    "share": 0.0
+  }
+]
