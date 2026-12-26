@@ -1,0 +1,58 @@
+{
+  "train_rows": 2400,
+  "test_rows": 600,
+  "component_count": 5,
+  "components": [
+    {
+      "code": "checkout",
+      "name": "Checkout",
+      "train_rows": 482,
+      "test_rows": 120,
+      "share_train": 0.2008
+    },
+    {
+      "code": "search",
+      "name": "Search",
+      "train_rows": 474,
+      "test_rows": 121,
+      "share_train": 0.1975
+    },
+    {
+      "code": "auth",
+      "name": "Authentication",
+      "train_rows": 480,
+      "test_rows": 119,
+      "share_train": 0.2
+    },
+    {
+      "code": "notifications",
+      "name": "Notifications",
+      "train_rows": 485,
+      "test_rows": 119,
+      "share_train": 0.2021
+    },
+    {
+      "code": "reporting",
+      "name": "Reporting",
+      "train_rows": 479,
+      "test_rows": 121,
+      "share_train": 0.1996
+    }
+  ],
+  "stat_features": [
+    "word_count",
+    "sentence_count",
+    "checkout_count",
+    "search_count",
+    "auth_count",
+    "notification_count",
+    "reporting_count"
+  ],
+  "mean_word_count_train": 55.3,
+  "mean_sentence_count_train": 3.8,
+  "checkout_rate_train": 0.2,
+  "search_rate_train": 0.2,
+  "auth_rate_train": 0.2,
+  "notification_rate_train": 0.2,
+  "reporting_rate_train": 0.3162
+}
