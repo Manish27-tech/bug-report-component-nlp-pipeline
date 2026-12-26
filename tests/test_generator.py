@@ -1,0 +1,58 @@
+"""Synthetic component generator behaviour."""
+
+from __future__ import annotations
+
+from src.config import COMPONENTS, FEATURE_NAMES, TARGET
+from src.generator import build_dataset, label_counts
+
+
+def test_build_dataset_returns_requested_rows():
+    rows = build_dataset(train_per_component=20, test_per_component=5, seed=3)
+    assert len(rows) == 125
+    assert sum(row["split"] == "train" for row in rows) == 100
+    assert sum(row["split"] == "test" for row in rows) == 25
+
+
+def test_build_dataset_is_deterministic():
+    first = build_dataset(train_per_component=15, test_per_component=5, seed=11)
+    second = build_dataset(train_per_component=15, test_per_component=5, seed=11)
+    assert first == second
+
+
+def test_different_seeds_produce_different_rows():
+    first = build_dataset(train_per_component=10, test_per_component=4, seed=1)
+    second = build_dataset(train_per_component=10, test_per_component=4, seed=2)
+    assert first != second
+
+
+def test_every_report_has_the_full_schema():
+    rows = build_dataset(train_per_component=8, test_per_component=3, seed=5)
+    expected = set(FEATURE_NAMES + [TARGET, "split", "report_id"])
+    for row in rows:
+        assert set(row) == expected
+        assert row[TARGET] in COMPONENTS
+        assert row["text"].strip()
+        assert row["word_count"] >= 12
+        assert row["sentence_count"] >= 2
+        assert row["checkout_count"] >= 0
+        assert row["search_count"] >= 0
+        assert row["auth_count"] >= 0
+        assert row["notification_count"] >= 0
+        assert row["reporting_count"] >= 0
+
+
+def test_report_ids_are_unique_after_shuffle():
+    rows = build_dataset(train_per_component=10, test_per_component=4, seed=9)
+    ids = [row["report_id"] for row in rows]
+    assert len(ids) == len(set(ids))
+    assert ids == [f"B{index:05d}" for index in range(len(rows))]
+
+
+def test_label_counts_cover_every_component():
+    rows = build_dataset(train_per_component=40, test_per_component=10, seed=9)
+    train_counts = label_counts(rows, "train")
+    test_counts = label_counts(rows, "test")
+    assert set(train_counts) == set(COMPONENTS.values())
+    assert sum(train_counts.values()) == 200
+    assert sum(test_counts.values()) == 50
+    assert sum(label_counts(rows).values()) == 250
