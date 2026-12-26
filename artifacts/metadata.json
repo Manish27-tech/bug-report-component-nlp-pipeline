@@ -1,0 +1,315 @@
+{
+  "project": "bug-report-component-nlp-pipeline",
+  "task": "five-component synthetic bug-report triage",
+  "components": {
+    "checkout": "Checkout",
+    "search": "Search",
+    "auth": "Authentication",
+    "notifications": "Notifications",
+    "reporting": "Reporting"
+  },
+  "best_model": "logistic_regression",
+  "trained_at": "2026-12-26T15:54:18.964418+00:00",
+  "cv_folds": 3,
+  "random_state": 42,
+  "dataset": {
+    "train_rows": 2400,
+    "test_rows": 600,
+    "component_count": 5,
+    "components": [
+      {
+        "code": "checkout",
+        "name": "Checkout",
+        "train_rows": 482,
+        "test_rows": 120,
+        "share_train": 0.2008
+      },
+      {
+        "code": "search",
+        "name": "Search",
+        "train_rows": 474,
+        "test_rows": 121,
+        "share_train": 0.1975
+      },
+      {
+        "code": "auth",
+        "name": "Authentication",
+        "train_rows": 480,
+        "test_rows": 119,
+        "share_train": 0.2
+      },
+      {
+        "code": "notifications",
+        "name": "Notifications",
+        "train_rows": 485,
+        "test_rows": 119,
+        "share_train": 0.2021
+      },
+      {
+        "code": "reporting",
+        "name": "Reporting",
+        "train_rows": 479,
+        "test_rows": 121,
+        "share_train": 0.1996
+      }
+    ],
+    "stat_features": [
+      "word_count",
+      "sentence_count",
+      "checkout_count",
+      "search_count",
+      "auth_count",
+      "notification_count",
+      "reporting_count"
+    ],
+    "mean_word_count_train": 55.3,
+    "mean_sentence_count_train": 3.8,
+    "checkout_rate_train": 0.2,
+    "search_rate_train": 0.2,
+    "auth_rate_train": 0.2,
+    "notification_rate_train": 0.2,
+    "reporting_rate_train": 0.3162
+  },
+  "features": {
+    "text": {
+      "column": "text",
+      "word_tfidf": "1-2 grams, sublinear, max 6000"
+    },
+    "stats": {
+      "features": [
+        "word_count",
+        "sentence_count",
+        "checkout_count",
+        "search_count",
+        "auth_count",
+        "notification_count",
+        "reporting_count"
+      ],
+      "impute": "median",
+      "scale": "standard"
+    },
+    "feature_count": 8
+  },
+  "cv_scores": {
+    "logistic_regression": {
+      "accuracy": 0.9704,
+      "balanced_accuracy": 0.9705,
+      "macro_f1": 0.9704,
+      "weighted_f1": 0.9704,
+      "roc_auc": 0.9841,
+      "log_loss": 0.1943,
+      "macro_f1_std": 0.0006,
+      "fit_seconds": 1.169
+    },
+    "linear_svm": {
+      "accuracy": 0.9704,
+      "balanced_accuracy": 0.9705,
+      "macro_f1": 0.9704,
+      "weighted_f1": 0.9704,
+      "roc_auc": 0.9836,
+      "log_loss": 0.1809,
+      "macro_f1_std": 0.0006,
+      "fit_seconds": 1.414
+    },
+    "sgd_log_loss": {
+      "accuracy": 0.9604,
+      "balanced_accuracy": 0.9604,
+      "macro_f1": 0.9604,
+      "weighted_f1": 0.9604,
+      "roc_auc": 0.9828,
+      "log_loss": 0.4253,
+      "macro_f1_std": 0.0057,
+      "fit_seconds": 1.151
+    },
+    "multinomial_nb": {
+      "accuracy": 0.9704,
+      "balanced_accuracy": 0.9705,
+      "macro_f1": 0.9704,
+      "weighted_f1": 0.9704,
+      "roc_auc": 0.9812,
+      "log_loss": 0.7509,
+      "macro_f1_std": 0.0006,
+      "fit_seconds": 0.768
+    }
+  },
+  "metrics": {
+    "accuracy": 0.9733,
+    "balanced_accuracy": 0.9733,
+    "macro_f1": 0.9733,
+    "weighted_f1": 0.9733,
+    "roc_auc": 0.9856,
+    "log_loss": 0.1738,
+    "confusion_matrix": [
+      [
+        116,
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        118,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        117,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        2,
+        115,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        118
+      ]
+    ],
+    "labels": [
+      "checkout",
+      "search",
+      "auth",
+      "notifications",
+      "reporting"
+    ],
+    "per_class": [
+      {
+        "code": "checkout",
+        "name": "Checkout",
+        "precision": 0.9667,
+        "recall": 0.9667,
+        "f1": 0.9667,
+        "support": 120
+      },
+      {
+        "code": "search",
+        "name": "Search",
+        "precision": 0.9833,
+        "recall": 0.9752,
+        "f1": 0.9793,
+        "support": 121
+      },
+      {
+        "code": "auth",
+        "name": "Authentication",
+        "precision": 0.975,
+        "recall": 0.9832,
+        "f1": 0.9791,
+        "support": 119
+      },
+      {
+        "code": "notifications",
+        "name": "Notifications",
+        "precision": 0.9583,
+        "recall": 0.9664,
+        "f1": 0.9623,
+        "support": 119
+      },
+      {
+        "code": "reporting",
+        "name": "Reporting",
+        "precision": 0.9833,
+        "recall": 0.9752,
+        "f1": 0.9793,
+        "support": 121
+      }
+    ],
+    "top_confusions": [
+      {
+        "observed": "checkout",
+        "predicted": "notifications",
+        "count": 2
+      },
+      {
+        "observed": "notifications",
+        "predicted": "checkout",
+        "count": 2
+      },
+      {
+        "observed": "notifications",
+        "predicted": "auth",
+        "count": 2
+      },
+      {
+        "observed": "checkout",
+        "predicted": "search",
+        "count": 1
+      },
+      {
+        "observed": "checkout",
+        "predicted": "auth",
+        "count": 1
+      }
+    ]
+  },
+  "group_importance": [
+    {
+      "group": "component_terms",
+      "importance": 0.4794,
+      "share": 0.9145
+    },
+    {
+      "group": "content",
+      "importance": 0.0448,
+      "share": 0.0855
+    },
+    {
+      "group": "length",
+      "importance": 0.0,
+      "share": 0.0
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "checkout_count",
+      "group": "component_terms",
+      "importance": 0.2285
+    },
+    {
+      "feature": "auth_count",
+      "group": "component_terms",
+      "importance": 0.153
+    },
+    {
+      "feature": "notification_count",
+      "group": "component_terms",
+      "importance": 0.0468
+    },
+    {
+      "feature": "text",
+      "group": "content",
+      "importance": 0.0448
+    },
+    {
+      "feature": "search_count",
+      "group": "component_terms",
+      "importance": 0.0282
+    },
+    {
+      "feature": "reporting_count",
+      "group": "component_terms",
+      "importance": 0.0229
+    },
+    {
+      "feature": "word_count",
+      "group": "length",
+      "importance": 0.0
+    },
+    {
+      "feature": "sentence_count",
+      "group": "length",
+      "importance": 0.0
+    }
+  ]
+}
