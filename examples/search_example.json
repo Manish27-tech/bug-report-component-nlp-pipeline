@@ -1,0 +1,3 @@
+{
+  "text": "The autocomplete suggestions do not match the typed query and the results page shows duplicates. When a shopper applies a filter, the filter panel returns zero results for a valid query, so the ranking becomes unranked. The search index seems outdated because the filter panel returns zero results for a valid query even after reindexing."
+}
