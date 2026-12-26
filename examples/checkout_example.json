@@ -1,0 +1,3 @@
+{
+  "text": "The payment team reproduced the checkout page on staging and noticed the wrong charge on the receipt. A customer tried to pay for an order, but the checkout page shows the wrong tax before the payment completed. Expected behavior: the checkout page keeps the cart total, discount and payment amount in sync."
+}
