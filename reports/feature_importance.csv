@@ -1,0 +1,9 @@
+feature,group,importance
+checkout_count,component_terms,0.2285
+auth_count,component_terms,0.153
+notification_count,component_terms,0.0468
+text,content,0.0448
+search_count,component_terms,0.0282
+reporting_count,component_terms,0.0229
+word_count,length,0.0
+sentence_count,length,0.0

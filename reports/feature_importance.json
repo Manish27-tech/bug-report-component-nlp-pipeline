@@ -1,0 +1,42 @@
+[
+  {
+    "feature": "checkout_count",
+    "group": "component_terms",
+    "importance": 0.2285
+  },
+  {
+    "feature": "auth_count",
+    "group": "component_terms",
+    "importance": 0.153
+  },
+  {
+    "feature": "notification_count",
+    "group": "component_terms",
+    "importance": 0.0468
+  },
+  {
+    "feature": "text",
+    "group": "content",
+    "importance": 0.0448
+  },
+  {
+    "feature": "search_count",
+    "group": "component_terms",
+    "importance": 0.0282
+  },
+  {
+    "feature": "reporting_count",
+    "group": "component_terms",
+    "importance": 0.0229
+  },
+  {
+    "feature": "word_count",
+    "group": "length",
+    "importance": 0.0
+  },
+  {
+    "feature": "sentence_count",
+    "group": "length",
+    "importance": 0.0
+  }
+]
