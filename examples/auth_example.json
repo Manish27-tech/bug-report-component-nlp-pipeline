@@ -1,0 +1,3 @@
+{
+  "text": "The login page shows an authorization error even when the credentials are valid. Users cannot sign in because the session token loops back to the sign-in page during authentication. Two-factor verification is skipped, and the session token stays active after logout."
+}
